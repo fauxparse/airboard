@@ -187,6 +187,9 @@ importers:
       shadcn:
         specifier: ^4.23.0
         version: 4.23.0
+      tailwind-variants:
+        specifier: ^4.0.2
+        version: 4.0.2
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -2651,6 +2654,10 @@ packages:
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
 
+  tailwind-variants@4.0.2:
+    resolution: {integrity: sha512-sZvOFkfe5LlYG/crRX5IvP3oUHmJPu+7WmrLQFvF0kCRq51C+lurlzFMm/jURG/5keT7VOJ/it0N3jkzYux85w==}
+    engines: {node: '>=16.9.x', pnpm: '>=7.x'}
+
   tailwindcss-clip-path@1.0.1:
     resolution: {integrity: sha512-cGeaEgxoXLbn+EWsXQwOUiRDFHFYgIArJwfK+ramnMhiylQZqDdv+aPDTCYOkuqaBSKwWgHJZxnmOGLbEgagXg==}
     peerDependencies:
@@ -4903,6 +4910,8 @@ snapshots:
   supports-preserve-symlinks-flag@1.0.0: {}
 
   systeminformation@5.33.22: {}
+
+  tailwind-variants@4.0.2: {}
 
   tailwindcss-clip-path@1.0.1(tailwindcss@4.3.5):
     dependencies:

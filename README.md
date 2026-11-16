@@ -18,8 +18,11 @@ The app runs at `http://localhost:5173`. Start Storybook separately:
 pnpm storybook
 ```
 
-Storybook runs at `http://localhost:6006`. The shadcn button stories are under
-`UI/Button`. Both the app and Storybook load `src/index.css`.
+Storybook runs at `http://localhost:6006`. Stories for all nine components in
+`src/components/ui/` are under `UI/`, with prop controls and generated docs.
+They cover variants, disabled and invalid states, field compositions, and
+controlled checkbox and number input examples.
+Both the app and Storybook load `src/index.css`.
 The default font is Barlow, loaded from Google Fonts through the shared stylesheet.
 
 ## Control and board windows
@@ -29,20 +32,22 @@ to a separate display, then use **Toggle fullscreen** in the board window.
 The fullscreen button appears on hover or keyboard focus.
 Allow pop-ups for the site if the browser blocks the board window.
 
-Send up to four lines of twelve characters with **Send to board**.
-**Clear board** animates back to blank cells. The sound checkbox also updates
-the board; click or press a key in the board window once to unlock audio.
+Use **Rows** to set the board height from one to ten rows. The board starts at
+four rows and twelve columns. **Send to board** accepts messages within the
+current dimensions. **Clear board** animates back to blank cells. The sound
+checkbox also updates the board; click or press a key in the board window once
+to unlock audio.
 
 The windows use a session-scoped `BroadcastChannel` through
-`src/lib/useBoardSession.ts`. Control publishes contents and sound settings;
+`src/lib/useBoardSession.ts`. Control publishes dimensions, contents, and sound settings;
 the board requests the current state when opened or reloaded. Opening the board
 again focuses the existing popup without navigating it. Each control tab gets
 its session ID from session storage.
 
 Messages update props on the existing `Board`, never its key or React root.
-Its fixed 12-by-4 grid keeps cell reducers mounted, so new targets received
-mid-flip take effect after the current flip finishes. React still renders
-updates, but it does not replace the board or restart the animation.
+Content updates at unchanged dimensions keep cell reducers mounted, so new targets
+received mid-flip take effect after the current flip finishes. Changing dimensions
+resizes the grid without replacing the board's React root.
 
 ## Commands
 

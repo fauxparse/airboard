@@ -4,6 +4,8 @@ export const BOARD_WIDTH = 12
 export const BOARD_HEIGHT = 4
 
 type BoardState = {
+  width: number
+  height: number
   contents: string[]
   sound: boolean
 }
@@ -18,19 +20,37 @@ const parseMessage = (data: unknown): BoardMessage | undefined => {
   if (
     typeof state !== 'object' ||
     state === null ||
+    !('width' in state) ||
+    typeof state.width !== 'number' ||
+    !Number.isSafeInteger(state.width) ||
+    state.width < 1 ||
+    !('height' in state) ||
+    typeof state.height !== 'number' ||
+    !Number.isSafeInteger(state.height) ||
+    state.height < 1 ||
     !('contents' in state) ||
     !Array.isArray(state.contents) ||
     !state.contents.every((row: unknown) => typeof row === 'string') ||
     !('sound' in state) ||
     typeof state.sound !== 'boolean'
-  ) return
+  )
+    return
+  const { width, height } = state
   const contents: string[] = state.contents
-  if (contents.length > BOARD_HEIGHT || contents.some((row) => row.length > BOARD_WIDTH)) return
-  return { kind: 'state', state: { contents, sound: state.sound } }
+  if (contents.length > height || contents.some((row) => row.length > width)) return
+  return {
+    kind: 'state',
+    state: { contents, sound: state.sound, width, height },
+  }
 }
 
 export const useBoardSession = (role: 'control' | 'board', session: string) => {
-  const [state, setState] = useState<BoardState>({ contents: [], sound: true })
+  const [state, setState] = useState<BoardState>({
+    contents: [],
+    sound: true,
+    width: BOARD_WIDTH,
+    height: BOARD_HEIGHT,
+  })
   const channel = useRef<BroadcastChannel | null>(null)
 
   const receive = useEffectEvent((data: unknown) => {

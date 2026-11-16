@@ -33,7 +33,13 @@ const prepareContents = (contents: string[], width: number, height: number): str
   const emptyRow = Array.from({ length: width }, () => ' ')
   return pad(
     contents.map((row) =>
-      pad(row.split('').map(toCharacter), { size: width, justify: 'center', filler: ' ' }),
+      pad(
+        row
+          .replace('>', ' '.repeat(Math.max(width - row.length + 1, 0)))
+          .split('')
+          .map(toCharacter),
+        { size: width, justify: 'center', filler: ' ' },
+      ),
     ),
     { size: height, justify: 'center', filler: emptyRow },
   )
@@ -48,7 +54,7 @@ export const Board = ({ className, width, height, contents, sound = true }: Boar
   return (
     <div
       className={cn(
-        'grid grid-rows-[repeat(var(--rows),1fr)] grid-cols-[repeat(var(--columns),1fr)] p-4 gap-2 bg-neutral-800',
+        'grid grid-rows-[repeat(var(--rows),1fr)] grid-cols-[repeat(var(--columns),1fr)] p-4 gap-2',
         className,
       )}
       style={{ '--rows': height, '--columns': width } as React.CSSProperties}
