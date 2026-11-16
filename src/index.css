@@ -1,13 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/geist';
+@import 'tailwindcss-clip-path';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
+  --font-sans: 'Barlow', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,9 +47,51 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-in-bounce: linear(
+    0,
+    0.004,
+    0.016,
+    0.035,
+    0.063,
+    0.098,
+    0.141 13.6%,
+    0.25,
+    0.391,
+    0.563,
+    0.765,
+    1,
+    0.891 40.9%,
+    0.848,
+    0.813,
+    0.785,
+    0.766,
+    0.754,
+    0.75,
+    0.754,
+    0.766,
+    0.785,
+    0.813,
+    0.848,
+    0.891 68.2%,
+    1 72.7%,
+    0.973,
+    0.953,
+    0.941,
+    0.938,
+    0.941,
+    0.953,
+    0.973,
+    1,
+    0.988,
+    0.984,
+    0.988,
+    1
+  );
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -84,8 +127,9 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --background: var(--color-neutral-800);
+  --foreground: var(--color-neutral-300);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -117,6 +161,48 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@utility top-half {
+  clip-path: rect(0 100% 49.5% 0);
+  box-shadow: inset 0 1px 0 var(--color-neutral-600);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 50% 0;
+    border-radius: inherit;
+    background: linear-gradient(to top, var(--color-neutral-800) 0, transparent 5%);
+  }
+}
+
+@utility bottom-half {
+  clip-path: rect(50.5% 100% 100% 0);
+  box-shadow: inset 0 -1px 0 var(--color-neutral-800);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 0 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, var(--color-neutral-800) 0%, transparent 25%);
+    opacity: 0.5;
+  }
+}
+
+@utility overshadowed {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 0 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      to bottom,
+      var(--color-neutral-800) calc(var(--rotate) / -180deg * 80%),
+      transparent calc(var(--rotate) / -180deg * 80% + 20%)
+    );
+    opacity: min(0.5, calc(var(--rotate) / -180deg));
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -126,5 +212,20 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@property --rotate {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes flip {
+  from {
+    --rotate: 0deg;
+  }
+  to {
+    --rotate: -180deg;
   }
 }
