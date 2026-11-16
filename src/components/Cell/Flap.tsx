@@ -38,6 +38,7 @@ export const Flap = ({
   rotate = 0,
   animate = false,
   final = false,
+  onAnimationStart,
   onAnimationEnd,
 }: PropsWithChildren<FlapProps>) => {
   return (
@@ -47,6 +48,7 @@ export const Flap = ({
       data-animate={animate || undefined}
       data-final={final || undefined}
       style={rotate ? ({ '--rotate': `${-rotate}deg` } as React.CSSProperties) : undefined}
+      onAnimationStart={onAnimationStart}
       onAnimationEnd={onAnimationEnd}
     >
       {children}

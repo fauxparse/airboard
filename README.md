@@ -60,3 +60,9 @@ until it reaches the target. Each bottom flap animation-end callback advances
 the reducer by one character. Target changes during a flip take effect after
 that flip finishes; the initial character renders without animating.
 The last flip sets `final` on both moving faces to use their finishing animation.
+
+Cells synthesize a soft, filtered-noise shuffle for each flip using a shared Web
+Audio context. The final flip adds quieter rustles timed to the bounce animation.
+Audio starts after a click or keypress in the board's document, subject to browser
+autoplay rules. Initial rendering is silent. Set `sound={false}` on `Cell` or
+`Board` to mute, including pending impacts. The Board story includes a sound toggle.

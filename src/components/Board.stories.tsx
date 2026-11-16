@@ -15,12 +15,16 @@ type Story = StoryObj<typeof meta>
 
 const Demo = () => {
   const [contents, setContents] = useState<string[]>([])
+  const [sound, setSound] = useState(true)
 
   return (
     <div className="flex flex-col gap-4 w-full items-center">
-      <Board className="w-full" width={12} height={4} contents={contents} />
+      <Board className="w-full" width={12} height={4} contents={contents} sound={sound} />
       <Button onClick={() => setContents(contents.length ? [] : ['Hello', 'world'])}>
         Click me
+      </Button>
+      <Button variant="outline" aria-pressed={sound} onClick={() => setSound(!sound)}>
+        Sound {sound ? 'on' : 'off'}
       </Button>
     </div>
   )

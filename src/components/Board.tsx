@@ -8,6 +8,7 @@ type BoardProps = {
   width: number
   height: number
   contents: string[]
+  sound?: boolean
 }
 
 type PadOptions<T> = {
@@ -38,7 +39,7 @@ const prepareContents = (contents: string[], width: number, height: number): str
   )
 }
 
-export const Board = ({ className, width, height, contents }: BoardProps) => {
+export const Board = ({ className, width, height, contents, sound = true }: BoardProps) => {
   const formatted = useMemo(
     () => prepareContents(contents, width, height),
     [contents, width, height],
@@ -55,7 +56,12 @@ export const Board = ({ className, width, height, contents }: BoardProps) => {
       {formatted.map((row, rowIndex) => (
         <Fragment key={rowIndex}>
           {row.map((cell, cellIndex) => (
-            <Cell key={`${rowIndex}-${cellIndex}`} size="fluid" contents={toCharacter(cell)} />
+            <Cell
+              key={`${rowIndex}-${cellIndex}`}
+              size="fluid"
+              contents={toCharacter(cell)}
+              sound={sound}
+            />
           ))}
         </Fragment>
       ))}

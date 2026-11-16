@@ -5,7 +5,7 @@ const meta = {
   title: 'Cell',
   component: Cell,
   parameters: { layout: 'centered' },
-  args: { contents: 'A', size: 'small' },
+  args: { contents: 'A', size: 'small', sound: true },
   argTypes: {
     size: {
       control: 'select',
