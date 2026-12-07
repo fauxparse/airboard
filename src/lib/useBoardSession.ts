@@ -1,13 +1,14 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-export const BOARD_WIDTH = 12
-export const BOARD_HEIGHT = 4
+export const BOARD_WIDTH = 24
+export const BOARD_HEIGHT = 10
 
 type BoardState = {
   width: number
   height: number
   contents: string[]
   sound: boolean
+  theme: 'light' | 'dark'
 }
 
 type BoardMessage = { kind: 'request-state' } | { kind: 'state'; state: BoardState }
@@ -32,7 +33,9 @@ const parseMessage = (data: unknown): BoardMessage | undefined => {
     !Array.isArray(state.contents) ||
     !state.contents.every((row: unknown) => typeof row === 'string') ||
     !('sound' in state) ||
-    typeof state.sound !== 'boolean'
+    typeof state.sound !== 'boolean' ||
+    !('theme' in state) ||
+    (state.theme !== 'light' && state.theme !== 'dark')
   )
     return
   const { width, height } = state
@@ -40,18 +43,23 @@ const parseMessage = (data: unknown): BoardMessage | undefined => {
   if (contents.length > height || contents.some((row) => row.length > width)) return
   return {
     kind: 'state',
-    state: { contents, sound: state.sound, width, height },
+    state: { contents, sound: state.sound, theme: state.theme, width, height },
   }
 }
 
 export const useBoardSession = (role: 'control' | 'board', session: string) => {
   const [state, setState] = useState<BoardState>({
     contents: [],
-    sound: true,
+    sound: false,
+    theme: 'dark',
     width: BOARD_WIDTH,
     height: BOARD_HEIGHT,
   })
   const channel = useRef<BroadcastChannel | null>(null)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', state.theme === 'dark')
+  }, [state.theme])
 
   const receive = useEffectEvent((data: unknown) => {
     const message = parseMessage(data)
@@ -81,3 +89,5 @@ export const useBoardSession = (role: 'control' | 'board', session: string) => {
 
   return { state, setState }
 }
+
+export type BoardSession = ReturnType<typeof useBoardSession>

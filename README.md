@@ -18,10 +18,10 @@ The app runs at `http://localhost:5173`. Start Storybook separately:
 pnpm storybook
 ```
 
-Storybook runs at `http://localhost:6006`. Stories for all nine components in
+Storybook runs at `http://localhost:6006`. Stories for UI components in
 `src/components/ui/` are under `UI/`, with prop controls and generated docs.
 They cover variants, disabled and invalid states, field compositions, and
-controlled checkbox and number input examples.
+controlled checkbox, switch, and number input examples.
 Both the app and Storybook load `src/index.css`.
 The default font is Barlow, loaded from Google Fonts through the shared stylesheet.
 
@@ -35,11 +35,14 @@ Allow pop-ups for the site if the browser blocks the board window.
 Use **Rows** to set the board height from one to ten rows. The board starts at
 four rows and twelve columns. **Send to board** accepts messages within the
 current dimensions. **Clear board** animates back to blank cells. The sound
-checkbox also updates the board; click or press a key in the board window once
+switch also updates the board; click or press a key in the board window once
 to unlock audio.
 
+Use the **Dark mode** switch to change the theme for both windows. Dark is the default.
+The board receives the current theme when opened or reloaded.
+
 The windows use a session-scoped `BroadcastChannel` through
-`src/lib/useBoardSession.ts`. Control publishes dimensions, contents, and sound settings;
+`src/lib/useBoardSession.ts`. Control publishes dimensions, contents, sound, and theme;
 the board requests the current state when opened or reloaded. Opening the board
 again focuses the existing popup without navigating it. Each control tab gets
 its session ID from session storage.
@@ -73,7 +76,7 @@ pnpm dlx shadcn@latest add input
 UI components live in `src/components/ui/`, with stories alongside them.
 Theme variables are in `src/index.css`. The app and Storybook default to dark.
 Use the Theme button in Storybook's toolbar to switch between light and dark.
-In the app, the `dark` class on `<html>` selects dark mode; remove it for light mode.
+In the app, board state controls the `dark` class on `<html>` through the Dark mode switch.
 Both themes set `color-scheme` so native controls match the selected palette.
 
 Clip-path utilities come from `tailwindcss-clip-path`, imported in `src/index.css`.

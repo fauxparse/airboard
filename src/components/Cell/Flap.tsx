@@ -3,7 +3,7 @@ import type { ComponentProps, PropsWithChildren } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 const flapVariants = cva(
-  'relative col-start-1 row-start-1 grid place-items-center pb-[0.25ex] text-[80cqw] leading-none [text-box:trim-both_ex_alphabetic] origin-center bg-neutral-800 text-amber-100 [--rotate:0deg] backface-hidden [--flip-duration:0.1s] [--flip-easing:ease-in] data-[final=true]:[--flip-duration:0.7s] data-[final=true]:[--flip-easing:var(--ease-in-bounce)]',
+  'relative col-start-1 row-start-1 grid place-items-center pb-[0.25ex] text-[80cqw] leading-none [text-box:trim-both_ex_alphabetic] origin-center bg-flap text-flap-foreground [--rotate:0deg] backface-hidden [--flip-duration:0.1s] [--flip-easing:ease-in] data-[final=true]:[--flip-duration:0.7s] data-[final=true]:[--flip-easing:var(--ease-in-bounce)]',
   {
     variants: {
       flap: {

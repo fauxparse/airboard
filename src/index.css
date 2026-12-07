@@ -40,6 +40,10 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-board: var(--board);
+  --color-cell: var(--cell);
+  --color-flap: var(--flap);
+  --color-flap-foreground: var(--flap-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -106,6 +110,13 @@
 
 :root {
   color-scheme: light;
+  --board: var(--color-neutral-100);
+  --cell: var(--color-neutral-900);
+  --cell-shadow: oklch(0 0 0 / 15%);
+  --flap: var(--color-neutral-50);
+  --flap-foreground: var(--color-neutral-900);
+  --flap-highlight: var(--color-white);
+  --flap-shadow: var(--color-neutral-300);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -149,6 +160,13 @@
 
 .dark {
   color-scheme: dark;
+  --board: var(--color-neutral-950);
+  --cell: var(--color-neutral-900);
+  --cell-shadow: var(--color-neutral-950);
+  --flap: var(--color-neutral-800);
+  --flap-foreground: var(--color-amber-100);
+  --flap-highlight: var(--color-neutral-700);
+  --flap-shadow: var(--color-neutral-900);
   --background: var(--color-neutral-800);
   --foreground: var(--color-neutral-300);
   --card: oklch(0.205 0 0);
@@ -191,27 +209,29 @@
 
 @utility top-half {
   clip-path: rect(0 100% 49.5% 0);
-  box-shadow: inset 0 1px 0 var(--color-neutral-700);
+  box-shadow: inset 0 1px 0 var(--flap-highlight);
 
   &::after {
     content: '';
     position: absolute;
     inset: 0 0 50% 0;
     border-radius: inherit;
-    background: linear-gradient(to top, var(--color-neutral-900) 0, transparent 5%);
+    mix-blend-mode: multiply;
+    background: linear-gradient(to top, var(--flap-shadow) 0, transparent 5%);
   }
 }
 
 @utility bottom-half {
   clip-path: rect(50.5% 100% 100% 0);
-  box-shadow: inset 0 -1px 0 var(--color-neutral-900);
+  box-shadow: inset 0 -1px 0 var(--flap-shadow);
 
   &::after {
     content: '';
     position: absolute;
     inset: 50% 0 0 0;
     border-radius: inherit;
-    background: linear-gradient(to bottom, var(--color-neutral-900) 0%, transparent 25%);
+    mix-blend-mode: multiply;
+    background: linear-gradient(to bottom, var(--flap-shadow) 0%, transparent 25%);
     opacity: 0.5;
   }
 }
@@ -222,9 +242,10 @@
     position: absolute;
     inset: 50% 0 0 0;
     border-radius: inherit;
+    mix-blend-mode: multiply;
     background: linear-gradient(
       to bottom,
-      var(--color-neutral-900) calc(var(--rotate) / -180deg * 80%),
+      var(--flap-shadow) calc(var(--rotate) / -180deg * 80%),
       transparent calc(var(--rotate) / -180deg * 80% + 20%)
     );
     opacity: min(0.5, calc(var(--rotate) / -180deg));

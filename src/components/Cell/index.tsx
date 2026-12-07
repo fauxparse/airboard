@@ -56,7 +56,7 @@ export const Cell = ({ className, contents, size, sound = true }: CellProps) => 
   useEffect(() => {
     const timeout = setTimeout(
       () => dispatch({ type: 'set', contents }),
-      Math.floor(Math.random() * 200),
+      Math.floor(Math.random() * 100),
     )
     return () => clearTimeout(timeout)
   }, [contents])

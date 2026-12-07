@@ -8,9 +8,9 @@ export const BoardWindow = ({ sessionId }: { sessionId: string }) => {
   const [error, setError] = useState('')
 
   return (
-    <main className="group relative flex min-h-svh items-center justify-center bg-neutral-950 p-4">
+    <main className="group relative flex min-h-svh items-center justify-center bg-board p-4">
       <Board
-        className="w-full max-w-[min(100%,145svh)]"
+        className="w-full max-w-[min(100%,160svh)]"
         width={state.width}
         height={state.height}
         contents={state.contents}
@@ -18,7 +18,7 @@ export const BoardWindow = ({ sessionId }: { sessionId: string }) => {
       />
       <Button
         variant="outline"
-        className="absolute right-4 top-4 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+        className="absolute right-4 top-4 opacity-0 transition-opacity hover:opacity-100"
         onClick={async () => {
           try {
             if (document.fullscreenElement) await document.exitFullscreen()

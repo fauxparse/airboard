@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Board } from './Board'
 import { useState } from 'react'
 import { Button } from './ui/button'
+import { Switch } from './ui/switch'
+import { Label } from './ui/label'
 
 const meta = {
   title: 'Board',
@@ -23,9 +25,10 @@ const Demo = () => {
       <Button onClick={() => setContents(contents.length ? [] : ['Hello', 'world'])}>
         Click me
       </Button>
-      <Button variant="outline" aria-pressed={sound} onClick={() => setSound(!sound)}>
-        Sound {sound ? 'on' : 'off'}
-      </Button>
+      <div className="flex items-center gap-2">
+        <Switch id="board-sound" checked={sound} onCheckedChange={setSound} />
+        <Label htmlFor="board-sound">Sound</Label>
+      </div>
     </div>
   )
 }
