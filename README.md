@@ -65,6 +65,11 @@ pnpm build-storybook
 
 Production output goes to `dist/` and `storybook-static/`.
 
+## Deployment
+
+Pushes to `main` publish the app to [GitHub Pages](https://fauxpar.se/airboard/).
+The workflow builds `dist/` with the site's configured base path.
+
 ## Components
 
 The `@/` alias points to `src/`. Add shadcn components with:
