@@ -28,7 +28,8 @@ The default font is Barlow, loaded from Google Fonts through the shared styleshe
 ## Control and board windows
 
 The main app is the control window. Click **Open board window**, move the popup
-to a separate display, then use **Toggle fullscreen** in the board window.
+to a separate display, then press **F** or click **Toggle fullscreen** in the
+board window.
 The fullscreen button appears on hover or keyboard focus.
 Allow pop-ups for the site if the browser blocks the board window.
 
